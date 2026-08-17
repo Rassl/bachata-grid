@@ -29,29 +29,33 @@ export interface DemoTrack {
 }
 
 /**
- * Null until a file is dropped in public/ and the numbers below are measured.
- * Everything that consumes this checks for null, so the app is complete
- * without it — the demo button simply does not appear.
+ * Measured off public/demo.mp3 — 2:30, 128 BPM, one tempo the whole way.
+ *
+ * The tempo is exactly 128: fitting the beat grid to the last 30 seconds
+ * leaves it 4.7 ms out over the full two and a half minutes, where 128.01
+ * drifts nearly twice as far. So one region, no drift, no second region.
+ *
+ * The anchor is the one number here that came from inference rather than
+ * measurement. Loudness cannot tell a 1 from a 5 — this track marks both, and
+ * they scored within 3% of each other. Chord changes can: they concentrate
+ * entering this beat and avoid the beat four later by a factor of nearly two.
+ * If it still sounds a count off, press T on a real 1 and copy the new time
+ * off the tuning screen.
  */
-export const DEMO: DemoTrack | null = null;
-
-/* Fill in and swap for the null above once the audio is in place:
-
 export const DEMO: DemoTrack | null = {
   name: 'Demo track',
   url: '/demo.mp3',
-  credit: 'Artist — Title (licence)',
   regions: [
     {
       startTime: 0,
-      bpm: 128.0,
-      rawBpm: 128.0,
+      bpm: 128,
+      // Nothing was detected, so there is nothing to correct: the raw value is
+      // the corrected one and the octave shift is zero.
+      rawBpm: 128,
       octaveShift: 0,
       inRange: true,
-      offset: 0.31,
+      offset: 0.3551,
     },
   ],
-  anchors: [1.245],
+  anchors: [1.7614],
 };
-
-*/

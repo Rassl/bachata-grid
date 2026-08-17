@@ -33,7 +33,10 @@ the better arrangement once the thing is live.
 `src/lib/demo.ts` holds one bundled track whose grid is stored rather than
 detected — its tempo regions and its 1s are literals in that file, so loading
 it never calls `guess()` and it opens on a grid that is already right. It is
-the answer to a cold start: you can hear a correct grid before tuning one.
+the answer to a cold start: you can hear a correct grid before tuning one. The
+audio is fetched only when the offer is clicked, never on page load.
+
+The bundled one is `public/demo.mp3`: 2:30, one region at 128 BPM, one anchor.
 
 To fit one:
 
