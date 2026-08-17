@@ -106,6 +106,13 @@ height there, since that is the only time you are reading the grid rather than
 following it. Entering it stops a practice run, because the tuning screen needs
 `Space` back for play/pause.
 
+It also has **playback speed** — full, 0.75× or half — which only exists on
+this screen. A beat is about 470 ms at 128 BPM, and hearing which one is the 1
+inside that is the hard part; at half speed you have twice as long to decide,
+and `T` lands where you meant it. It is tape speed, so the pitch drops with it,
+and it resets to full when you leave, because a slowed track on the playing
+screen would just be quietly wrong.
+
 ## Only the 1
 
 The app has an opinion about exactly one beat. The 1 is ember on the wheel,

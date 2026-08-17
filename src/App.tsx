@@ -50,6 +50,13 @@ interface Track {
 }
 
 const ZOOM_LEVELS = [1, 2, 4, 8, 16, 32];
+
+/**
+ * Playback speeds on the tuning screen. Half speed doubles the width of every
+ * beat in real time, which is what makes a 1 placeable by ear; below that the
+ * pulse falls apart and you lose the thing you were listening for.
+ */
+const RATES = [1, 0.75, 0.5];
 const NO_JUDGEMENTS: Judgement[] = [];
 
 /**
@@ -108,6 +115,7 @@ export default function App() {
   const [clickOn, setClickOn] = useState(false);
   const [clickMode, setClickMode] = useState<ClickMode>('seek');
   const [pages, setPages] = useState(1);
+  const [rate, setRate] = useState(1);
 
   const [practice, setPractice] = useState(false);
   const [judgements, setJudgements] = useState<Judgement[]>([]);
@@ -303,6 +311,10 @@ export default function App() {
   useEffect(() => {
     if (playerRef.current) playerRef.current.clickEnabled = clickOn;
   }, [clickOn]);
+
+  useEffect(() => {
+    if (playerRef.current) playerRef.current.playbackRate = rate;
+  }, [rate]);
 
   useEffect(() => {
     const player = playerRef.current;
@@ -589,6 +601,9 @@ export default function App() {
               // Space is the tap key while practising; the tuning screen needs
               // it back for play/pause.
               setPractice(false);
+              // Slow playback belongs to tuning. Carrying it back to the play
+              // screen would leave the track quietly wrong.
+              setRate(1);
               setTuning((current) => !current);
             }}
           >
@@ -672,10 +687,25 @@ export default function App() {
             </span>
 
             {tuning ? (
-              <button type="button" className="button" onClick={tapOne}>
-                Set the 1 here
-                <kbd>T</kbd>
-              </button>
+              <>
+                <div className="segmented segmented--rate" role="group" aria-label="Playback speed">
+                  {RATES.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      className={rate === option ? 'is-active' : ''}
+                      onClick={() => setRate(option)}
+                    >
+                      {option === 1 ? 'Full speed' : `${option}×`}
+                    </button>
+                  ))}
+                </div>
+
+                <button type="button" className="button" onClick={tapOne}>
+                  Set the 1 here
+                  <kbd>T</kbd>
+                </button>
+              </>
             ) : (
               <button
                 type="button"
