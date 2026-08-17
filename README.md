@@ -14,6 +14,41 @@ npm run dev            # desktop
 npm run dev -- --host  # also serves on your LAN, for testing on a phone
 ```
 
+## Deploying
+
+`npm run build` writes a `dist/` folder of static files — no server, so any
+static host will do. Vercel detects the Vite setup with no config: build
+command `npm run build`, output directory `dist`.
+
+```bash
+npx vercel          # first deploy, from this directory
+npx vercel --prod   # promote to the production URL
+```
+
+Connecting the repo on vercel.com instead gets you a deploy per push, which is
+the better arrangement once the thing is live.
+
+## The demo track
+
+`src/lib/demo.ts` holds one bundled track whose grid is stored rather than
+detected — its tempo regions and its 1s are literals in that file, so loading
+it never calls `guess()` and it opens on a grid that is already right. It is
+the answer to a cold start: you can hear a correct grid before tuning one.
+
+To fit one:
+
+1. Put the audio in `public/` (mp3 keeps the download small).
+2. Load it normally in the app and tune it — set the 1, re-detect tempo where
+   the band drifts.
+3. Copy the values off the tuning screen into `DEMO` in `src/lib/demo.ts` and
+   swap it in for the `null`.
+
+`DEMO` is typed as nullable and everything that reads it checks, so with no
+track bundled the app is complete and the offer simply does not appear.
+
+Only bundle audio you have the right to redistribute — a public deployment
+serves the file to everyone who visits.
+
 ## How it works
 
 1. The file is read as an `ArrayBuffer` and decoded with
