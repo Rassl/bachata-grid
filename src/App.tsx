@@ -15,6 +15,7 @@ import {
   primeAudio,
 } from './lib/audio';
 import { DEMO } from './lib/demo';
+import { SIMPLE } from './lib/mode';
 import { NARROW_QUERY, TOUCH_QUERY, useMediaQuery } from './lib/useMediaQuery';
 import {
   buildGrid,
@@ -25,6 +26,7 @@ import {
   type Region,
 } from './lib/grid';
 import { PhraseWheel } from './components/PhraseWheel';
+import { StartGate } from './components/StartGate';
 import { PracticePanel } from './components/PracticePanel';
 import { Player } from './lib/player';
 import { gradeFor, periodAt, summarize, WINDOW, type Judgement } from './lib/practice';
@@ -265,8 +267,8 @@ export default function App() {
    * The bundled track. Its tempo and its 1 are stored rather than detected, so
    * this never calls guess() — it opens on a finished grid.
    */
-  const loadDemo = useCallback(async () => {
-    if (!DEMO) return;
+  const loadDemo = useCallback(async (): Promise<boolean> => {
+    if (!DEMO) return false;
     setError(null);
     setNotices([]);
 
@@ -277,13 +279,29 @@ export default function App() {
     try {
       const { buffer, size } = await fetchAudio(DEMO.url);
       installTrack(DEMO.name, size, buffer, normalizeRegions(DEMO.regions), DEMO.anchors);
+      return true;
     } catch (err) {
       setPhase('idle');
       setError(
         err instanceof AudioError ? err.message : 'The demo track could not be loaded. Try your own file instead.',
       );
+      return false;
     }
   }, [clearForLoad, installTrack]);
+
+  /**
+   * The trimmed view's one button: load the clip, start it, and start scoring.
+   * The player is driven directly rather than through togglePlay, because the
+   * track state it reads has not landed yet in this tick.
+   */
+  const startTry = useCallback(async () => {
+    if (!(await loadDemo())) return;
+    setPractice(true);
+    const player = playerRef.current;
+    if (!player) return;
+    await player.play();
+    setPlaying(true);
+  }, [loadDemo]);
 
   // Dropping a file outside the drop zone would otherwise make the browser
   // navigate to it and lose the session.
@@ -593,7 +611,7 @@ export default function App() {
           bachata<span>grid</span>
         </h1>
         {tuning && <span className="masthead__where">Tuning the grid</span>}
-        {track ? (
+        {track && !SIMPLE ? (
           <button
             type="button"
             className="masthead__switch"
@@ -610,7 +628,7 @@ export default function App() {
             {tuning ? 'Done' : 'Tune'}
           </button>
         ) : (
-          <p className="masthead__note">Nothing is uploaded. Everything runs in this tab.</p>
+          !track && <p className="masthead__note">Nothing is uploaded. Everything runs in this tab.</p>
         )}
       </header>
 
@@ -626,13 +644,23 @@ export default function App() {
       ))}
 
       {!track ? (
-        <DropZone
-          onFile={handleFile}
-          onDemo={DEMO ? loadDemo : null}
-          demoCredit={DEMO?.credit ?? null}
-          busy={busy}
-          busyLabel={BUSY_LABEL[phase]}
-        />
+        SIMPLE && DEMO ? (
+          <StartGate
+            name={DEMO.name}
+            credit={DEMO.credit ?? null}
+            busy={busy}
+            busyLabel={BUSY_LABEL[phase]}
+            onStart={() => void startTry()}
+          />
+        ) : (
+          <DropZone
+            onFile={handleFile}
+            onDemo={DEMO ? loadDemo : null}
+            demoCredit={DEMO?.credit ?? null}
+            busy={busy}
+            busyLabel={BUSY_LABEL[phase]}
+          />
+        )
       ) : (
         <main className={`view${tuning ? ' view--tune' : ' view--play'}`}>
           {!tuning && (

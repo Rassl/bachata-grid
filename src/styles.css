@@ -254,6 +254,82 @@ select,
   }
 }
 
+/* --- the start gate ----------------------------------------------------- */
+
+/* The trimmed view's whole first screen. One thing to read, one to press. */
+.gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58vh;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.gate__eyebrow {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.gate__headline {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(38px, 9vw, 58px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.gate__sub {
+  margin: 0 0 22px;
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.gate__start {
+  min-width: 190px;
+  padding: 17px 40px;
+  border: 1px solid var(--ember);
+  border-radius: 100px;
+  background: var(--ember-soft);
+  color: var(--ember);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 160ms ease, transform 90ms ease;
+}
+
+.gate__start:hover:not(:disabled) {
+  background: rgba(255, 158, 61, 0.24);
+}
+
+.gate__start:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.gate__start:disabled {
+  border-color: var(--line);
+  background: none;
+  color: var(--muted);
+  cursor: default;
+}
+
+.gate__credit {
+  margin: 18px 0 0;
+  font-size: 11px;
+  color: var(--dim);
+}
+
 /* --- the two views ------------------------------------------------------ */
 
 .view {

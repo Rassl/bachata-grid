@@ -28,6 +28,17 @@ npx vercel --prod   # promote to the production URL
 Connecting the repo on vercel.com instead gets you a deploy per push, which is
 the better arrangement once the thing is live.
 
+## The trimmed view
+
+`src/lib/mode.ts` exports one flag, `SIMPLE`, currently on. With it on the app
+is a single clip and a single button: **Start** loads the bundled track, plays
+it, and drops straight into a practice run. The drop zone, the tuning screen,
+the tempo controls and the rest are still compiled and still work — they are
+just not rendered, because handing a first-time user a dozen controls is how
+you get them to put it down.
+
+Set `SIMPLE` to `false` to get the whole app back. Nothing else changes.
+
 ## The demo track
 
 `src/lib/demo.ts` holds one bundled track whose grid is stored rather than
