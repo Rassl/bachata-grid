@@ -256,57 +256,31 @@ select,
 
 /* --- the start gate ----------------------------------------------------- */
 
-/* The trimmed view's whole first screen. One thing to read, one to press. */
+/* One button. The ring is the shape of the wheel it is about to open. */
 .gate {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 58vh;
-  padding: 40px 24px;
+  gap: 26px;
+  min-height: 62vh;
+  padding: 32px 24px;
   text-align: center;
 }
 
-.gate__eyebrow {
-  margin: 0;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-
-.gate__headline {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(38px, 9vw, 58px);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1;
-}
-
-.gate__sub {
-  margin: 0 0 22px;
-  max-width: 34ch;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
 .gate__start {
-  min-width: 190px;
-  padding: 17px 40px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(168px, 46vw, 208px);
+  aspect-ratio: 1;
+  padding: 0;
   border: 1px solid var(--ember);
-  border-radius: 100px;
+  border-radius: 50%;
   background: var(--ember-soft);
   color: var(--ember);
-  font-family: var(--sans);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: background 160ms ease, transform 90ms ease;
+  transition: background 200ms ease, transform 120ms ease;
 }
 
 .gate__start:hover:not(:disabled) {
@@ -314,7 +288,7 @@ select,
 }
 
 .gate__start:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .gate__start:disabled {
@@ -324,10 +298,89 @@ select,
   cursor: default;
 }
 
-.gate__credit {
-  margin: 18px 0 0;
-  font-size: 11px;
+.gate__word {
+  font-family: var(--display);
+  font-size: clamp(28px, 7vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* A slow ring leaving the button, so the eye lands on the only control. */
+.gate__pulse {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--ember);
+  border-radius: 50%;
+  opacity: 0;
+  animation: gate-pulse 2600ms ease-out infinite;
+  pointer-events: none;
+}
+
+.gate__start:disabled .gate__pulse {
+  animation: none;
+}
+
+@keyframes gate-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  70%,
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.gate__hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gate__icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
   color: var(--dim);
+}
+
+.gate__status {
+  margin: 0;
+  min-height: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+}
+
+/* --- tap feedback -------------------------------------------------------- */
+
+/*
+ * A vignette in the grade's colour on every tap. Deliberately a frame rather
+ * than a full-screen fill: at 128 BPM this fires twice a second, and a solid
+ * flash at that rate is both unpleasant and something a photosensitive person
+ * should not be handed. The middle of the screen, where the count is, stays
+ * clear.
+ */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 38%, currentColor 140%);
+  animation: flash-out 380ms ease-out forwards;
+}
+
+@keyframes flash-out {
+  from {
+    opacity: 0.34;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 /* --- the two views ------------------------------------------------------ */
@@ -476,12 +529,22 @@ select,
 }
 
 .readout__grade {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: clamp(23px, 6.5vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
   color: var(--dim);
   transition: color 90ms linear;
+}
+
+/* Before the first tap it is an instruction, not a score. */
+.readout__grade--waiting {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
 }
 
 .readout__line {

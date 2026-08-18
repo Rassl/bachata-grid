@@ -83,15 +83,18 @@ export function PhraseWheel({ count, anchored, bpm, stats, lastGrade, onSetOne }
             </>
           ) : (
             <>
+              {/* The grade is what changes every beat, so it is the big one.
+                  Accuracy moves slowly and can sit underneath it. */}
               <span
-                className="readout__grade"
+                className={`readout__grade${lastGrade ? '' : ' readout__grade--waiting'}`}
                 style={lastGrade ? { color: GRADE_COLOR[lastGrade] } : undefined}
                 aria-live="polite"
               >
                 {lastGrade ? GRADE_LABEL[lastGrade] : 'tap every beat'}
               </span>
-              <span className="readout__value">{Math.round(stats.accuracy * 100)}%</span>
-              <span className="readout__line">{stats.streak} streak</span>
+              <span className="readout__line">
+                {Math.round(stats.accuracy * 100)}% · {stats.streak} streak
+              </span>
               {stats.meanOffset !== null && (
                 <span className="readout__line">{shortOffset(stats.meanOffset)}</span>
               )}

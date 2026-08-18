@@ -32,7 +32,9 @@ the better arrangement once the thing is live.
 
 `src/lib/mode.ts` exports one flag, `SIMPLE`, currently on. With it on the app
 is a single clip and a single button: **Start** loads the bundled track, plays
-it, and drops straight into a practice run. The drop zone, the tuning screen,
+it, and drops straight into a practice run. The screen carries no copy beyond
+one line asking for headphones — there is nothing to read, only something to
+press. The drop zone, the tuning screen,
 the tempo controls and the rest are still compiled and still work — they are
 just not rendered, because handing a first-time user a dozen controls is how
 you get them to put it down.
@@ -154,9 +156,15 @@ the music, the grid is right.
 Press **Practice** and tap every beat with **Space** (or the tap pad) to find
 out whether you are actually on it.
 
-The score goes in the middle of the dial, where you are looking anyway: the
-grade of the last tap, the running accuracy, the current streak and the average
-offset. Outside it there is only a line of totals and the tap pad. Where each
+The score goes in the middle of the dial, where you are looking anyway. The
+grade of the last tap is the big one, because it is what changes every beat;
+the accuracy, streak and average sit under it and move slowly.
+
+Every tap also throws a vignette in the grade's colour across the screen. It is
+a frame rather than a fill on purpose: at 128 BPM this fires twice a second,
+and a full-screen flash at that rate is unpleasant at best and not something to
+hand a photosensitive person. Beats that pass untapped do not flash at all —
+otherwise putting the phone down would strobe it red. Outside it there is only a line of totals and the tap pad. Where each
 individual tap landed is drawn on the waveform, next to the beat it was judged
 against.
 

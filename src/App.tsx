@@ -29,7 +29,7 @@ import { PhraseWheel } from './components/PhraseWheel';
 import { StartGate } from './components/StartGate';
 import { PracticePanel } from './components/PracticePanel';
 import { Player } from './lib/player';
-import { gradeFor, periodAt, summarize, WINDOW, type Judgement } from './lib/practice';
+import { GRADE_COLOR, gradeFor, periodAt, summarize, WINDOW, type Judgement } from './lib/practice';
 import {
   beatIndexAt,
   BPM_MAX,
@@ -598,7 +598,14 @@ export default function App() {
   const anchored = grid.anchorIndices.length > 0;
 
   const stats = useMemo(() => summarize(judgements), [judgements]);
-  const lastGrade = judgements.length > 0 ? judgements[judgements.length - 1].grade : null;
+  const lastJudgement = judgements.length > 0 ? judgements[judgements.length - 1] : null;
+  const lastGrade = lastJudgement ? lastJudgement.grade : null;
+  /**
+   * Only a real tap flashes the screen. A beat the playhead passes untapped is
+   * also a miss, and someone who stops tapping would otherwise get a red strobe
+   * twice a second.
+   */
+  const flash = practice && lastJudgement && lastJudgement.delta !== null ? lastJudgement : null;
 
   const pageDuration = duration / Math.max(1, pages);
   const currentPage = Math.min(pages - 1, Math.max(0, Math.floor(position / pageDuration)));
@@ -606,6 +613,17 @@ export default function App() {
 
   return (
     <div className={`app${practice && narrow ? ' app--tapping' : ''}`}>
+      {/* Keyed on the tap count so the animation restarts even when the same
+          grade comes up twice in a row. */}
+      {flash && (
+        <div
+          key={judgements.length}
+          className="flash"
+          style={{ color: GRADE_COLOR[flash.grade] }}
+          aria-hidden="true"
+        />
+      )}
+
       <header className="masthead">
         <h1 className="masthead__mark">
           bachata<span>grid</span>
@@ -645,13 +663,7 @@ export default function App() {
 
       {!track ? (
         SIMPLE && DEMO ? (
-          <StartGate
-            name={DEMO.name}
-            credit={DEMO.credit ?? null}
-            busy={busy}
-            busyLabel={BUSY_LABEL[phase]}
-            onStart={() => void startTry()}
-          />
+          <StartGate busy={busy} busyLabel={BUSY_LABEL[phase]} onStart={() => void startTry()} />
         ) : (
           <DropZone
             onFile={handleFile}
