@@ -35,12 +35,12 @@ export interface DemoTrack {
  * leaves it 4.7 ms out over the full two and a half minutes, where 128.01
  * drifts nearly twice as far. So one region, no drift, no second region.
  *
- * The anchor is the one number here that came from inference rather than
- * measurement. Loudness cannot tell a 1 from a 5 — this track marks both, and
- * they scored within 3% of each other. Chord changes can: they concentrate
- * entering this beat and avoid the beat four later by a factor of nearly two.
- * If it still sounds a count off, press T on a real 1 and copy the new time
- * off the tuning screen.
+ * The anchor was confirmed by ear. It had to be: loudness cannot tell a 1 from
+ * a 5 on this track, which marks both within 3% of each other, and measuring
+ * harmonic change instead — chord changes concentrate on phrase starts — put
+ * the 1 one beat earlier than it actually is. The right beat was that method's
+ * runner-up, 7% behind. Close enough to be worth trying, not close enough to
+ * trust.
  */
 export const DEMO: DemoTrack | null = {
   name: 'Demo track',
@@ -57,5 +57,5 @@ export const DEMO: DemoTrack | null = {
       offset: 0.3551,
     },
   ],
-  anchors: [1.7614],
+  anchors: [2.2301],
 };
