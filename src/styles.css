@@ -1208,3 +1208,144 @@ kbd {
     background: rgba(255, 92, 122, 0.3);
   }
 }
+
+/* --- camera timing test (?calibrate) ------------------------------------ */
+
+/*
+ * A measurement rig, not part of the app. Styled enough to be readable while
+ * standing a few feet from the screen, and no further.
+ */
+.cal {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px max(20px, env(safe-area-inset-left)) 56px;
+}
+
+.cal__title {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.cal__intro {
+  margin: 0 0 22px;
+  max-width: 56ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.cal__error {
+  margin: 0 0 18px;
+  padding: 11px 14px;
+  border-left: 2px solid var(--danger);
+  border-radius: var(--radius);
+  background: rgba(255, 128, 149, 0.08);
+  font-size: 13px;
+  color: #ffd7de;
+}
+
+.cal__stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.cal__video {
+  width: 240px;
+  max-width: 45vw;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  /* Mirrored, so moving left on screen matches moving left in the room. */
+  transform: scaleX(-1);
+}
+
+/* The analysis buffer. Drawn to every frame, never shown. */
+.cal__canvas {
+  display: none;
+}
+
+.cal__meter {
+  flex: 1;
+  height: 10px;
+  border-radius: 100px;
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.cal__meter-fill {
+  height: 100%;
+  background: var(--ember);
+  transition: width 60ms linear;
+}
+
+.cal__actions {
+  margin-bottom: 26px;
+}
+
+.cal__button {
+  width: 128px;
+}
+
+.cal__button .gate__word {
+  font-size: 20px;
+}
+
+.cal__report {
+  display: flex;
+  flex-direction: column;
+}
+
+.cal__row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.cal__label {
+  width: 168px;
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.cal__value {
+  min-width: 132px;
+  font-family: var(--mono);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+}
+
+.cal__note {
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.cal__verdict {
+  margin: 24px 0 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 158, 61, 0.35);
+  border-radius: var(--radius);
+  background: var(--ember-soft);
+  font-size: 14px;
+  line-height: 1.55;
+  color: #f8dcbb;
+}
+
+@media (max-width: 600px) {
+  .cal__label {
+    width: 100%;
+  }
+}

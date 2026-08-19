@@ -26,3 +26,4 @@ test-*.wav
 *.njsproj
 *.sln
 *.sw?
+.vercel
